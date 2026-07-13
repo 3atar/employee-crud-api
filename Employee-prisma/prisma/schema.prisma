@@ -1,0 +1,26 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model department {
+  dep_id       Int         @id
+  name         String      @db.VarChar(50)
+  location     String?     @db.VarChar(100)
+  manager_name String?     @db.VarChar(50)
+  employees    employees[]
+}
+
+model employees {
+  id            Int         @id
+  name          String?     @db.VarChar(50)
+  salary        Int?
+  department_id Int?
+  phone_number  String?     @db.VarChar(20)
+  department    department? @relation(fields: [department_id], references: [dep_id], onDelete: NoAction, onUpdate: NoAction)
+}
